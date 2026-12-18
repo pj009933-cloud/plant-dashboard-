@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VINAYAKA MICRONS INDIA PVT LTD | Plant-1</title>
+<style>
+:root{--bg:#0b141c;--panel:#14232e;--panel2:#1b303d;--green:#20e45a;--muted:#a9bac5;--line:#294653}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4f8fa;font-family:Arial,Helvetica,sans-serif}
+header{padding:24px 16px;text-align:center;background:#071019;border-bottom:3px solid var(--green)}
+header h1{margin:0;font-size:clamp(20px,4vw,30px);letter-spacing:.5px}
+header h2{margin:12px 0 5px;color:var(--green);font-size:clamp(24px,5vw,36px)}
+header p{margin:0;color:var(--muted)}
+main{max-width:1400px;margin:auto;padding:20px}
+.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:12px;padding:18px;box-shadow:0 8px 24px #0003}
+.card h3{margin:0 0 14px;color:var(--green);font-size:21px}
+label{display:block;margin:10px 0 7px;font-weight:700;color:#dce7ec}
+select,input{width:100%;padding:12px;border-radius:7px;border:1px solid #3c5c69;background:#09151d;color:#fff;font-size:16px}
+.tower-title{text-align:center;color:var(--green);margin:28px 0 18px;font-size:26px}
+.towers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.size-row{padding:12px 0;border-top:1px solid var(--line)}
+.size-row:first-of-type{border-top:0}
+.size-name{font-weight:700;color:#fff;margin-bottom:8px}
+.size-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.size-controls label{grid-column:1/-1;margin-bottom:0}
+.size-controls input{min-width:0}
+.status-pill{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:20px;font-size:13px;font-weight:700}
+ .status-running{background:#082515!important;border-color:#087a32!important;color:#69e88e!important}
+.status-maintenance{background:#302307!important;border-color:#9a6a08!important;color:#f2c65e!important}
+.status-stop{background:#300b10!important;border-color:#a51e2b!important;color:#ff7882!important}
+.status-not-planning{background:#171e25!important;border-color:#46535e!important;color:#aeb9c2!important}
+select.status-running,input.status-running{background:#082515!important;border-color:#087a32!important}
+select.status-maintenance{background:#302307!important;border-color:#9a6a08!important}
+select.status-stop{background:#300b10!important;border-color:#a51e2b!important}
+select.status-not-planning{background:#171e25!important;border-color:#46535e!important}
+.remark-wrap{margin-top:10px;padding:10px;border:1px solid #80601b;background:#211a0b;border-radius:8px}
+.remark-wrap label{color:#f2c65e;margin-top:0}
+.remark-wrap input{border-color:#80601b;background:#100e08}
+.remark-wrap[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);padding:22px;margin-top:20px;border-top:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:7px;padding:11px 16px;background:var(--green);color:#06130a;font-weight:700;font-size:15px}
+button.secondary{background:#294653;color:#fff}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:900px){.towers{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){main{padding:12px}.overview,.towers{grid-template-columns:1fr}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>VINAYAKA MICRONS INDIA PVT LTD</h1>
+  <h2>PLANT-1 DASHBOARD</h2>
+  <p>Production Monitoring System</p>
+</header>
+<main>
+  <section class="overview">
+    <div class="card">
+      <h3>Crusher Section</h3>
+      <label for="crusher">Machine Status</label>
+      <select id="crusher" class="machine-status">
+        <option>Running</option><option>Maintenance</option><option>Stop</option>
+      </select>
+      <div class="remark-wrap" id="crusher-remark-wrap" hidden>
+        <label for="crusher-remark">Maintenance Remark</label>
+        <input id="crusher-remark" type="text" placeholder="Enter maintenance reason">
+      </div>
+      <span class="status-pill" id="crusher-pill">Running</span>
+    </div>
+    <div class="card">
+      <h3>VSG Section</h3>
+      <label for="vsg">Machine Status</label>
+      <select id="vsg" class="machine-status">
+        <option>Running</option><option>Maintenance</option><option>Stop</option>
+      </select>
+      <div class="remark-wrap" id="vsg-remark-wrap" hidden>
+        <label for="vsg-remark">Maintenance Remark</label>
+        <input id="vsg-remark" type="text" placeholder="Enter maintenance reason">
+      </div>
+      <span class="status-pill" id="vsg-pill">Running</span>
+    </div>
+  </section>
+
+  <h2 class="tower-title">TOWER SECTIONS</h2>
+  <section class="towers" id="towers"></section>
+
+  <div class="actions">
+    <button id="saveBtn">Save on this device</button>
+    <button class="secondary" id="resetBtn">Reset values</button>
+  </div>
+  <p class="note">Note: Values are saved in this browser on this device. Firebase / live sharing between devices has not been connected yet.</p>
+</main>
+<footer>PLANT-1 | PRODUCTION MONITORING</footer>
+<script>
+const towerSizes = {
+  1: ["Size-100", "0.1-0.4 MM", "0.3-0.7 MM", "0.6-1.2 MM", "1.2-2.5 MM"],
+  2: ["2.5-4 MM", "4-6 MM"],
+  3: ["Size-100", "0.1-0.4 MM", "0.3-0.7 MM", "0.6-1.2 MM", "1.2-2.5 MM"]
+};
+const machineOptions = ["Running", "Maintenance", "Stop"];
+const sizeOptions = ["Not Planning", "Running"];
+const towersEl = document.getElementById("towers");
+
+for (let n = 1; n <= 3; n++) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <h3>TOWER ${n}</h3>
+    <label for="tower-${n}-status">Machine Status</label>
+    <select id="tower-${n}-status" class="machine-status">
+      ${machineOptions.map(x => `<option>${x}</option>`).join("")}
+    </select>
+    <div class="remark-wrap" id="tower-${n}-remark-wrap" hidden>
+      <label for="tower-${n}-remark">Maintenance Remark</label>
+      <input id="tower-${n}-remark" type="text" placeholder="Enter maintenance reason">
+    </div>
+    <div id="tower-${n}-sizes">
+      ${towerSizes[n].map((size, i) => `
+        <div class="size-row">
+          <div class="size-name">${size}</div>
+          <div class="size-controls">
+            <label for="t${n}-s${i}-status">Size Status</label>
+            <select id="t${n}-s${i}-status" class="size-status">
+              ${sizeOptions.map(x => `<option>${x}</option>`).join("")}
+            </select>
+            <input id="t${n}-s${i}-tph" type="number" min="0" step="0.1" placeholder="TPH">
+          </div>
+        </div>`).join("")}
+    </div>`;
+  towersEl.appendChild(card);
+}
+function statusClass(value){
+  return ({
+    "Running":"status-running",
+    "Maintenance":"status-maintenance",
+    "Stop":"status-stop",
+    "Not Planning":"status-not-planning"
+  })[value] || "";
+}
+function paintStatus(el){
+  el.classList.remove("status-running","status-maintenance","status-stop","status-not-planning");
+  el.classList.add(statusClass(el.value));
+}
+function updatePills(){
+  document.querySelectorAll(".machine-status, .size-status").forEach(el=>{
+    paintStatus(el);
+    const pill=document.getElementById(el.id+"-pill");
+    if(pill) pill.textContent=el.value;
+  });
+  document.querySelectorAll(".machine-status").forEach(el=>{
+    const wrap=document.getElementById(el.id+"-remark-wrap");
+    if(wrap) wrap.hidden = el.value !== "Maintenance";
+  });
+}
+document.addEventListener("change", e=>{
+  if(e.target.matches(".machine-status, .size-status")) {
+    paintStatus(e.target);
+    if(e.target.matches(".machine-status")) {
+      const wrap=document.getElementById(e.target.id+"-remark-wrap");
+      if(wrap) wrap.hidden = e.target.value !== "Maintenance";
+    }
+  }
+});
+function collect(){
+  const data={
+    crusher:document.getElementById("crusher").value,
+    vsg:document.getElementById("vsg").value,
+    remarks:{
+      crusher:document.getElementById("crusher-remark").value,
+      vsg:document.getElementById("vsg-remark").value
+    },
+    towers:{}
+  };
+  for(let n=1;n<=3;n++){
+    data.towers[n]={
+      machine:document.getElementById(`tower-${n}-status`).value,
+      remark:document.getElementById(`tower-${n}-remark`).value,
+      sizes:[]
+    };
+    towerSizes[n].forEach((size,i)=>{
+      data.towers[n].sizes.push({
+        name:size,
+        status:document.getElementById(`t${n}-s${i}-status`).value,
+        tph:document.getElementById(`t${n}-s${i}-tph`).value
+      });
+    });
+  }
+  return data;
+}
+function apply(data){
+  if(!data)return;
+  if(data.crusher)document.getElementById("crusher").value=data.crusher;
+  if(data.vsg)document.getElementById("vsg").value=data.vsg;
+  if(data.remarks){
+    document.getElementById("crusher-remark").value=data.remarks.crusher||"";
+    document.getElementById("vsg-remark").value=data.remarks.vsg||"";
+  }
+  for(let n=1;n<=3;n++){
+    const t=data.towers && data.towers[n]; if(!t)continue;
+    if(t.machine)document.getElementById(`tower-${n}-status`).value=t.machine;
+    document.getElementById(`tower-${n}-remark`).value=t.remark||"";
+    (t.sizes||[]).forEach((s,i)=>{
+      const status=document.getElementById(`t${n}-s${i}-status`);
+      const tph=document.getElementById(`t${n}-s${i}-tph`);
+      if(status)status.value=s.status||"Not Planning";
+      if(tph)tph.value=s.tph||"";
+    });
+  }
+  updatePills();
+}
+document.getElementById("saveBtn").addEventListener("click",()=>{
+  localStorage.setItem("plant1Dashboard",JSON.stringify(collect()));
+  alert("Values saved on this device.");
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("Reset all dashboard values?")){
+    localStorage.removeItem("plant1Dashboard");
+    location.reload();
+  }
+});
+try{apply(JSON.parse(localStorage.getItem("plant1Dashboard")||"null"));}catch(e){console.warn("Saved data could not be loaded",e);}
+updatePills();
+</script>
+</body>
+</html>
