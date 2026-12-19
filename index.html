@@ -21,7 +21,7 @@ select,input,textarea{background:#0b1420;color:var(--text);border:1px solid #314
 textarea{min-height:48px;resize:vertical}
 label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}
 button{border:0;border-radius:8px;padding:9px 11px;font-weight:700;font-size:12px;cursor:pointer}
-.save{background:var(--green);color:#06130c}.secondary{background:#263b52;color:#e6f1fc}.hidebtn{background:#263b52;color:#d9e8f7;padding:7px 9px}
+.save{background:var(--green);color:#06130c}.section-save{display:none;margin-top:10px;width:100%;background:var(--orange);color:#1b1205}.section-save.pending{display:block}.pending-card{border-color:var(--orange)!important;box-shadow:0 0 0 1px var(--orange)}.secondary{background:#263b52;color:#e6f1fc}.hidebtn{background:#263b52;color:#d9e8f7;padding:7px 9px}
 .size-list{display:grid;gap:7px}
 .size{background:var(--panel2);border:1px solid #26394e;border-radius:9px;padding:9px}.size.state-running{border-color:var(--green)}.size.state-stop{border-color:var(--red)}.size.state-maintenance{border-color:var(--orange)}
 .size-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -31,33 +31,44 @@ button{border:0;border-radius:8px;padding:9px 11px;font-weight:700;font-size:12p
 .running .size-name{color:var(--green)}.stopped .size-name{color:var(--red)}.maintenance .size-name{color:var(--orange)}.notplanning .size-name{color:var(--grey)}
 .hidden-note{font-size:11px;color:var(--muted);padding:6px 2px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.history-day{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;background:var(--panel2)}.history-day summary{list-style:none;cursor:pointer;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}.history-day summary::-webkit-details-marker{display:none}.history-day summary:after{content:"＋";color:var(--green);font-size:16px}.history-day[open] summary:after{content:"−"}.history-count{color:var(--muted);font-size:11px;font-weight:400}.history-events{padding:0 10px 4px}.history-item{border-top:1px solid var(--line);padding:6px 2px;font-size:11px;line-height:1.35}.event-time{color:var(--muted);font-size:10px}.event-title{font-weight:700}.report-wrap{overflow-x:auto;margin-top:12px}.report-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}.report-table th,.report-table td{padding:9px 8px;border:1px solid var(--line);text-align:left;vertical-align:top}.report-table th{background:#1b2b3e;color:#cfe0f1}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.report-note{font-size:11px;color:var(--muted);line-height:1.5}
+.history-day{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;background:var(--panel2)}.history-day summary{list-style:none;cursor:pointer;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}.history-day summary::-webkit-details-marker{display:none}.history-day summary:after{content:"＋";color:var(--green);font-size:16px}.history-day[open] summary:after{content:"−"}.history-count{color:var(--muted);font-size:11px;font-weight:400}.history-events{padding:0 10px 4px}.history-item{border-top:1px solid var(--line);padding:6px 2px;font-size:11px;line-height:1.35}.event-time{color:var(--muted);font-size:10px}.event-title{font-weight:700}.report-wrap{overflow-x:auto;margin-top:12px}.report-date{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:var(--panel2);overflow:hidden}.history-day.selected-day,.report-date.selected-day{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}.history-day summary,.report-date summary{cursor:pointer;}.report-date summary{cursor:pointer;list-style:none;padding:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}.report-date summary::-webkit-details-marker{display:none}.report-date summary:after{content:"＋";color:var(--green);font-size:17px}.report-date[open] summary:after{content:"−"}.report-date-count{color:var(--muted);font-weight:400;font-size:11px}.report-date .report-wrap{margin:0;padding:0 8px 9px}.report-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}.report-table th,.report-table td{padding:9px 8px;border:1px solid var(--line);text-align:left;vertical-align:top}.report-table th{background:#1b2b3e;color:#cfe0f1}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.report-note{font-size:11px;color:var(--muted);line-height:1.5}
 .green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}
 .empty{color:var(--muted);font-size:12px;padding:12px 2px}
 .footer{color:#71859a;font-size:11px;text-align:center;margin-top:20px}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.summary-tile{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px}.summary-label{font-size:10px;color:var(--muted);text-transform:uppercase}.summary-value{font-size:19px;font-weight:800;margin-top:5px}.summary-sub{font-size:10px;color:var(--muted);margin-top:3px}.operator-bar{display:flex;align-items:end;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px;margin:12px 0}.operator-bar>div{flex:1}.pending-alert{display:none;background:#3a2a12;border:1px solid var(--orange);color:#ffd18a;border-radius:9px;padding:10px;margin:10px 0;font-size:12px;font-weight:700}.pending-alert.show{display:block}.saved-meta{font-size:10px;color:var(--muted);margin:5px 0 8px}.section-save:disabled{opacity:.65;cursor:wait}
+@media(max-width:620px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.operator-bar{align-items:stretch;flex-direction:column}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}h1{font-size:17px}.card{padding:11px}.section-title{margin-top:18px}}
 </style>
 </head>
 <body>
 <header><div class="head"><div><h1>VINAYAKA MICRONS INDIA PVT LTD</h1><div class="sub">PLANT STATUS • PLANT-1</div></div><div style="text-align:right"><div class="live" id="connection">● CONNECTING</div><div id="liveClock" class="sub" style="margin-top:7px;color:#edf4fb;font-weight:700">--:--:--</div><div id="liveDate" class="sub" style="margin-top:2px">--/--/----</div></div></div></header>
 <main>
+  <div class="operator-bar"><div><label for="operatorName">OPERATOR NAME (STATUS UPDATE KARNE WALE KA NAAM)</label><input id="operatorName" type="text" maxlength="60" placeholder="Apna naam likhein" style="margin-top:7px"></div><button class="secondary" id="saveOperatorName">SAVE NAME</button></div>
+  <div id="pendingAlert" class="pending-alert">⚠ UNSAVED CHANGES! Please save the changed section before leaving this page.</div>
+  <div class="summary-grid">
+    <div class="summary-tile"><div class="summary-label">Running Sections</div><div class="summary-value green" id="sumRunning">—</div><div class="summary-sub">Machines / sizes running</div></div>
+    <div class="summary-tile"><div class="summary-label">Stopped Sections</div><div class="summary-value red" id="sumStopped">—</div><div class="summary-sub">Machines / sizes stopped</div></div>
+    <div class="summary-tile"><div class="summary-label">Total TPH</div><div class="summary-value" id="sumTph">—</div><div class="summary-sub">Sum of entered size-wise TPH</div></div>
+    <div class="summary-tile"><div class="summary-label">Active Downtime</div><div class="summary-value orange" id="sumDowntime">—</div><div class="summary-sub" id="sumDowntimeSub">Current STOP / maintenance</div></div>
+    <div class="summary-tile"><div class="summary-label">Last Status Update</div><div class="summary-value" style="font-size:14px" id="sumLastUpdated">—</div><div class="summary-sub" id="sumLastOperator">No save recorded</div></div>
+  </div>
   <div class="section-title">UTILITY SECTIONS <span class="sub">Live status</span></div>
   <div class="grid" id="utilityGrid"></div>
   <div class="section-title">TOWER SECTIONS <span class="sub">Size-wise production</span></div>
   <div class="grid" id="towerGrid"></div>
-  <div class="actions"><button class="save" id="saveBtn">SAVE PLANT STATUS</button></div>
   <div class="section-title">STATUS HISTORY <span class="sub">Daily record: 8:00 AM to next day 8:00 AM</span></div>
   <div class="card">
-    <div class="sub" style="margin-bottom:8px">Latest day first • Each day: 8:00 AM to next day 8:00 AM</div>
+    <div class="sub" style="margin-bottom:8px">Date par tap karke jis din ki report bhejni hai, woh select karein. Selected date: <b id="selectedReportDate">—</b></div>
     <div id="historyList"><div class="empty">Loading history...</div></div>
     <div class="section-title" style="margin-top:18px">AUTOMATIC STOP / RUN REPORT</div>
-    <div class="report-note">Machine STOP aur MAINTENANCE dono ka start/end time aur duration automatic calculate hoga. Naye status changes se report banegi.</div>
+    <div class="report-note">STOP and MAINTENANCE start times, end times, and durations are calculated automatically. Reports are updated whenever a new status change is saved.</div>
     <div class="report-actions">
       <button class="secondary" id="copyHistoryBtn">COPY HISTORY / REPORT</button>
+      <button class="save" id="whatsappReportBtn">SEND WHATSAPP REPORT</button>
       <button class="secondary" id="excelReportBtn">DOWNLOAD EXCEL</button>
       <button class="secondary" id="pdfReportBtn">DOWNLOAD PDF</button>
     </div>
-    <div class="report-wrap"><table class="report-table"><thead><tr><th>Date</th><th>Machine</th><th>Type</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Remark</th></tr></thead><tbody id="downtimeRows"><tr><td colspan="6" class="empty">Loading report...</td></tr></tbody></table></div>
+    <div id="downtimeRows"><div class="empty">Loading report...</div></div>
   </div>
   <div class="footer">Plant-1 • Updates are shared live across connected devices</div>
 </main>
@@ -83,7 +94,7 @@ const sizesByTower={
   2:["2.5–4 MM","4–6 MM"],
   3:["Size-100","0.1–0.4 MM","0.3–0.7 MM","0.6–1.2 MM","1.2–2.5 MM"]
 };
-let currentData=null, historyData={};
+let currentData=null, historyData={}, selectedReportDay=null, activeOperator=localStorage.getItem("plant1OperatorName")||"", activeUser=null, dataListenersStarted=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function istParts(ms=Date.now()){
@@ -109,17 +120,17 @@ function renderUtility(key,title){
  const d=currentData?.[key]||{}, status=d.status||d.machine||"Stop";
  const stop=d.stopRemark??currentData?.stopRemarks?.[key]??"";
  const maint=d.maintenanceRemark??currentData?.maintenanceRemarks?.[key]??currentData?.remarks?.[key]??"";
- const collapsed=sectionHidden(key);
+ const collapsed=sectionHidden(key), meta=currentData?.sectionMeta?.[key];
  return `<section class="card ${machineStateClass(status)} ${collapsed?"collapsed":""}" data-utility="${key}">
  <div class="card-head size-top"><h2>${title} <span class="sub">${status.toUpperCase()}</span></h2><button class="hidebtn collapse-section">${collapsed?"SHOW":"HIDE"}</button></div>
- <div class="card-body"><label>Machine status</label><select class="machine">${statusOptions(status,["Running","Stop","Maintenance"])}</select>
- ${renderRemarkFields(status,stop,maint)}</div></section>`;
+ <div class="card-body"><div class="saved-meta">Last changed: ${meta?.savedAt?esc(istParts(meta.savedAt).time):"Not changed yet"} • Changed by: ${esc(meta?.operator||"—")}</div><label>Machine status</label><select class="machine">${statusOptions(status,["Running","Stop","Maintenance"])}</select>
+ ${renderRemarkFields(status,stop,maint)}<button class="section-save">SAVE ${title} STATUS</button></div></section>`;
 }
 function renderTower(n){
  const d=currentData?.towers?.[n]||{}, status=d.machine||"Stop";
  const stop=d.stopRemark??currentData?.stopRemarks?.[`tower${n}`]??"";
  const maint=d.maintenanceRemark??currentData?.maintenanceRemarks?.[`tower${n}`]??d.remark??"";
- const collapsed=sectionHidden(`tower${n}`);
+ const collapsed=sectionHidden(`tower${n}`), meta=currentData?.sectionMeta?.[`tower${n}`];
  const list=sizesByTower[n].map((name,i)=>{
    const sd=d.sizes?.[i]||{}, st=sd.status||"Not Planning", hidden=!!sd.hidden;
    if(hidden) return `<div class="size hidden-size" data-index="${i}"><div class="size-top"><span class="size-name">${esc(name)}</span><button class="hidebtn show-size">SHOW</button></div></div>`;
@@ -129,9 +140,9 @@ function renderTower(n){
  }).join("");
  return `<section class="card tower ${machineStateClass(status)} ${collapsed?"collapsed":""}" data-tower="${n}">
  <div class="card-head size-top"><h2>TOWER ${n} <span class="sub">${status.toUpperCase()}</span></h2><button class="hidebtn collapse-section">${collapsed?"SHOW":"HIDE"}</button></div>
- <div class="card-body"><label>Machine status</label><select class="machine">${statusOptions(status,["Running","Stop","Maintenance"])}</select>
+ <div class="card-body"><div class="saved-meta">Last changed: ${meta?.savedAt?esc(istParts(meta.savedAt).time):"Not changed yet"} • Changed by: ${esc(meta?.operator||"—")}</div><label>Machine status</label><select class="machine">${statusOptions(status,["Running","Stop","Maintenance"])}</select>
  ${renderRemarkFields(status,stop,maint)}
- <label>SIZE-WISE STATUS & TPH</label><div class="size-list">${list}</div></div></section>`;
+ <label>SIZE-WISE STATUS & TPH</label><div class="size-list">${list}</div><button class="section-save">SAVE TOWER ${n} STATUS</button></div></section>`;
 }
 function render(){
  $("utilityGrid").innerHTML=renderUtility("crusher","CRUSHER")+renderUtility("vsg","VSG");
@@ -145,6 +156,13 @@ function render(){
    currentData.hiddenSections[key]=!currentData.hiddenSections[key];
    render();
  }));
+ document.querySelectorAll("[data-utility],[data-tower]").forEach(card=>{
+   const save=card.querySelector(".section-save");
+   const markDirty=()=>{save?.classList.add("pending");if(save)save.textContent="SAVE STATUS • PENDING";card.classList.add("pending-card");updatePendingAlert();};
+   card.querySelectorAll("select,input,textarea").forEach(el=>el.addEventListener("change",markDirty));
+   card.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("input",markDirty));
+   save?.addEventListener("click",()=>saveSection(card,save));
+ });
  // Update card color immediately when machine status is changed.
  document.querySelectorAll(".card[data-utility],.tower").forEach(card=>{
    const sel=card.querySelector(".machine");
@@ -160,6 +178,21 @@ function render(){
      body.insertBefore(holder,body.children[1]||null);
    });
  });
+}
+async function saveSection(card,btn){
+ if(btn.disabled)return;
+ btn.disabled=true;btn.textContent="SAVING...";
+ try{
+  const snap=await get(dashRef),old=snap.val()||{},all=collect(),next={...old,hiddenSections:all.hiddenSections,updatedAt:Date.now(),lastSavedDate:istParts().date,lastSavedTime:istParts().time};
+  const key=card.dataset.utility||`tower${card.dataset.tower}`;
+  next.sectionMeta={...(old.sectionMeta||{}),[key]:{savedAt:Date.now(),operator:activeOperator||"Unknown",uid:activeUser?.uid||""}};
+  if(card.dataset.utility){next[key]=all[key];next.stopRemarks={...(old.stopRemarks||{}),[key]:all[key].stopRemark||""};next.maintenanceRemarks={...(old.maintenanceRemarks||{}),[key]:all[key].maintenanceRemark||""};next.remarks={...(old.remarks||{}),[key]:all[key].maintenanceRemark||""};}
+  else{next.towers={...(old.towers||{}),[card.dataset.tower]:all.towers[card.dataset.tower]};next.stopRemarks={...(old.stopRemarks||{}),[key]:all.stopRemarks[key]||""};next.maintenanceRemarks={...(old.maintenanceRemarks||{}),[key]:all.maintenanceRemarks[key]||""};}
+  compareAndLog(old,next);await set(dashRef,next);currentData=next;
+  btn.textContent="SAVED ✓";btn.classList.remove("pending");card.classList.remove("pending-card");updatePendingAlert();updateDashboardSummary();
+  setTimeout(()=>{btn.textContent=`SAVE ${card.dataset.utility?card.dataset.utility.toUpperCase():`TOWER ${card.dataset.tower}`} STATUS`;},1500);
+ }catch(e){alert("Save failed: "+e.message);btn.textContent="SAVE STATUS";}
+ btn.disabled=false;
 }
 function toggleHidden(btn,hidden){
  const card=btn.closest(".tower"), n=card.dataset.tower, i=Number(btn.closest(".size").dataset.index);
@@ -198,7 +231,7 @@ function collect(){
 }
 function logEvent(title,detail,meta={}){
  const timestamp=Date.now(),p=istParts(timestamp);
- return push(historyRef,{title,detail,date:p.date,time:p.time,timestamp,...meta});
+ return push(historyRef,{title,detail,date:p.date,time:p.time,timestamp,operator:activeOperator||"Unknown",operatorUid:activeUser?.uid||"",...meta});
 }
 function compareAndLog(oldD,newD){
  if(!oldD)return;
@@ -225,14 +258,19 @@ function compareAndLog(oldD,newD){
   logEvent(`${label} ${title}`,detail,{entityKey:key,machine:label,fromStatus:before,toStatus:after,remark:after==="Stop"?remark:maintenanceRemark,eventType:"machine"});
  }
 }
-$("saveBtn").addEventListener("click",async()=>{
- const btn=$("saveBtn");btn.disabled=true;btn.textContent="SAVING...";
- try{const snap=await get(dashRef),old=snap.val();const next=collect();compareAndLog(old,next);await set(dashRef,next);currentData=next;btn.textContent="SAVED ✓";setTimeout(()=>btn.textContent="SAVE PLANT STATUS",1600);}
- catch(e){alert("Save failed: "+e.message);btn.textContent="SAVE PLANT STATUS";}
- btn.disabled=false;
+function startDataListeners(){
+ if(dataListenersStarted)return;dataListenersStarted=true;
+ onValue(dashRef,s=>{currentData=s.val()||{};render();$("connection").textContent="● LIVE CONNECTED";$("connection").style.color="var(--green)";},e=>{$("connection").textContent="● CONNECTION ERROR";$("connection").style.color="var(--red)";});
+ onValue(historyRef,s=>{historyData=s.val()||{};renderHistory();renderDowntimeReport();});
+}
+$("operatorName").value=activeOperator;
+$("saveOperatorName").addEventListener("click",()=>{
+ const name=$("operatorName").value.trim();
+ if(!name){alert("Apna naam likhein.");return;}
+ activeOperator=name;localStorage.setItem("plant1OperatorName",name);
+ alert("Operator name save ho gaya. Ab aapke updates isi naam se record honge.");
 });
-onValue(dashRef,s=>{currentData=s.val()||{};render();$("connection").textContent="● LIVE CONNECTED";$("connection").style.color="var(--green)";},e=>{$("connection").textContent="● CONNECTION ERROR";$("connection").style.color="var(--red)";});
-onValue(historyRef,s=>{historyData=s.val()||{};renderHistory();renderDowntimeReport();});
+startDataListeners();
 function renderHistory(){
  const groups={};
  Object.values(historyData).forEach(x=>{
@@ -245,8 +283,8 @@ function renderHistory(){
  if(!days.length){const p=document.createElement("div");p.className="empty";p.textContent="Abhi koi status change history nahi hai.";box.append(p);return;}
  days.forEach((day,index)=>{
   const events=groups[day].sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
-  const details=document.createElement("details");details.className="history-day";
-  const summary=document.createElement("summary");
+  const details=document.createElement("details");details.className="history-day";details.dataset.day=day;
+  const summary=document.createElement("summary");summary.title="Is date ko select karein";
   const dateText=document.createElement("span");
   if(day!=="Unknown date"){
    const [y,m,d]=day.split("-");const dt=new Date(Date.UTC(Number(y),Number(m)-1,Number(d)));
@@ -261,10 +299,13 @@ function renderHistory(){
    const stamp=x.timestamp||0, shown=stamp?istParts(stamp):{time:x.time||""};time.textContent=shown.time||"Time unavailable";
    const title=document.createElement("div");title.className="event-title";title.textContent=x.title||"STATUS UPDATE";
    const detail=document.createElement("div");detail.textContent=x.detail||"";
-   div.append(time,title,detail);list.append(div);
+   const by=document.createElement("div");by.className="event-time";by.textContent="Changed by: "+(x.operator||"Not recorded");
+   div.append(time,title,detail,by);list.append(div);
   });
   details.append(list);box.append(details);
  });
+ if(!selectedReportDay || !groups[selectedReportDay]) selectedReportDay=days[0];
+ refreshSelectedDayUI();
 }
 
 function getDowntimeReport(){
@@ -293,45 +334,101 @@ function getDowntimeReport(){
  });
  return rows.sort((a,b)=>b.start-a.start);
 }
+function formatReportDate(ms){
+ return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric"}).format(new Date(ms));
+}
 function formatReportTime(ms){
- return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(ms));
+ return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(ms));
 }
 function durationText(ms){
  const mins=Math.floor(ms/60000),days=Math.floor(mins/1440),hours=Math.floor((mins%1440)/60),m=mins%60;
  return (days?days+"d ":"")+(hours?hours+"h ":"")+(m+"m");
 }
+function updatePendingAlert(){
+ const pending=document.querySelectorAll(".pending-card").length;
+ const alertBox=$("pendingAlert");if(alertBox){alertBox.classList.toggle("show",pending>0);alertBox.textContent=pending?`⚠ ${pending} SECTION(S) HAVE UNSAVED CHANGES. Save each changed section before leaving.`:"";}
+}
+function updateDashboardSummary(){
+ const d=currentData||{};let running=0,stopped=0,tph=0;
+ ["crusher","vsg"].forEach(k=>{const st=d[k]?.status||d[k]?.machine;if(st==="Running")running++;if(st==="Stop")stopped++;});
+ [1,2,3].forEach(n=>{const t=d.towers?.[n]||{};if(t.machine==="Running")running++;if(t.machine==="Stop")stopped++;(t.sizes||[]).forEach(z=>{if(z?.hidden)return;if(z.status==="Running")running++;if(z.status==="Stop")stopped++;if(z.status==="Running"&&Number.isFinite(Number(z.tph)))tph+=Number(z.tph);});});
+ $("sumRunning").textContent=running;$("sumStopped").textContent=stopped;$("sumTph").textContent=tph.toFixed(1);
+ const active=getDowntimeReport().filter(r=>!r.end);$("sumDowntime").textContent=active.length;
+ const metas=Object.values(d.sectionMeta||{}).filter(x=>x?.savedAt).sort((a,b)=>b.savedAt-a.savedAt),latest=metas[0];$("sumLastUpdated").textContent=latest?istParts(latest.savedAt).time:"—";$("sumLastOperator").textContent=latest?"By: "+(latest.operator||"Unknown"):"No save recorded";
+ $("sumDowntimeSub").textContent=active.length?active.map(x=>x.machine).join(", "):"No active STOP / maintenance";
+}
+window.addEventListener("beforeunload",e=>{if(document.querySelectorAll(".pending-card").length){e.preventDefault();e.returnValue="";}});
 function renderDowntimeReport(){
  const body=$("downtimeRows");if(!body)return;
- const rows=getDowntimeReport();body.replaceChildren();
- if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.className="empty";td.textContent="Naye STOP / MAINTENANCE status changes aane par automatic report yahan dikhegi.";tr.append(td);body.append(tr);return;}
- rows.forEach(r=>{
-  const tr=document.createElement("tr");
-  [istParts(r.start).date,r.machine,r.type,formatReportTime(r.start),r.end?formatReportTime(r.end):"In Progress",durationText(r.duration),r.remark||"—"]
-   .forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});
-  body.append(tr);
+ const rows=getDowntimeReport(),groups={};body.replaceChildren();updateDashboardSummary();
+ rows.forEach(r=>{const day=istParts(r.start).date;(groups[day]=groups[day]||[]).push(r);});
+ const days=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
+ if(!days.length){const p=document.createElement("div");p.className="empty";p.textContent="Naye STOP / MAINTENANCE status changes aane par automatic report yahan dikhegi.";body.append(p);return;}
+ days.forEach(day=>{
+  const events=groups[day].sort((a,b)=>b.start-a.start),details=document.createElement("details");details.className="report-date";
+  const summary=document.createElement("summary"),date=document.createElement("span"),count=document.createElement("span");details.dataset.day=day;summary.title="Is date ko select karein";
+  const [y,m,d]=day.split("-");date.textContent=new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(+y,+m-1,+d)));
+  count.className="report-date-count";count.textContent=`${events.length} records`;summary.append(date,count);details.append(summary);
+  const wrap=document.createElement("div");wrap.className="report-wrap";
+  const table=document.createElement("table");table.className="report-table";
+  table.innerHTML='<thead><tr><th>Machine</th><th>Type</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Remark</th></tr></thead>';
+  const tb=document.createElement("tbody");
+  events.forEach(r=>{const tr=document.createElement("tr");[r.machine,r.type,formatReportTime(r.start),r.end?formatReportTime(r.end):"In Progress",durationText(r.duration),r.remark||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});tb.append(tr);});
+  table.append(tb);wrap.append(table);details.append(wrap);body.append(details);
  });
+ if(!selectedReportDay || !groups[selectedReportDay]) { const hdays=Object.keys(historyData).map(k=>historyData[k]).filter(x=>x).map(x=>x.timestamp?istParts(x.timestamp).date:(x.date||"")).filter(Boolean).sort(); selectedReportDay=days[0]||hdays[hdays.length-1]||null; }
+ refreshSelectedDayUI();
 }
+function historyForSelectedDay(){
+ return Object.values(historyData).filter(x=>{const day=x.timestamp?istParts(x.timestamp).date:(x.date||"");return day===selectedReportDay;}).sort((a,b)=>(a.timestamp||0)-(b.timestamp||0));
+}
+function downtimeForSelectedDay(){return getDowntimeReport().filter(r=>istParts(r.start).date===selectedReportDay);}
+function refreshSelectedDayUI(){
+ const label=$("selectedReportDate");if(label)label.textContent=selectedReportDay?formatReportDate(new Date(selectedReportDay+"T12:00:00+05:30").getTime()):"No date selected";
+ document.querySelectorAll(".history-day,.report-date").forEach(el=>el.classList.toggle("selected-day",el.dataset.day===selectedReportDay));
+}
+function selectReportDay(day){if(!day||day==="Unknown date")return;selectedReportDay=day;refreshSelectedDayUI();}
+["historyList","downtimeRows"].forEach(id=>$(id)?.addEventListener("click",e=>{const summary=e.target.closest("summary"),day=summary?.parentElement?.dataset?.day;if(day)selectReportDay(day);}));
+function buildWhatsAppReport(){
+ const day=selectedReportDay;
+ if(!day)return "No date selected.";
+ const lines=["*VINAYAKA MICRONS INDIA PVT LTD*","*PLANT-1 DAILY HISTORY & REPORT*",`*Date: ${formatReportDate(new Date(day+"T12:00:00+05:30").getTime())}*`,"","*STOP / MAINTENANCE REPORT*"];
+ const stops=downtimeForSelectedDay();
+ if(!stops.length)lines.push("No STOP / MAINTENANCE records for this date.");
+ else stops.forEach(r=>lines.push(`${r.machine} | ${r.type} | Start: ${formatReportTime(r.start)} | End: ${r.end?formatReportTime(r.end):"In Progress"} | Duration: ${durationText(r.duration)}${r.remark?" | "+r.remark:""}`));
+ lines.push("","*FULL STATUS HISTORY*");
+ const history=historyForSelectedDay();
+ if(!history.length)lines.push("No status history for this date.");
+ else history.forEach(x=>lines.push(`${x.timestamp?formatReportTime(x.timestamp):(x.time||"")} | ${x.title||"STATUS UPDATE"} | ${x.detail||""} | Operator: ${x.operator||"Not recorded"}`));
+ lines.push("","Sent from Plant-1 Dashboard");return lines.join("\n");
+}
+$("whatsappReportBtn")?.addEventListener("click",()=>{
+ if(!currentData){alert("Plant status abhi load nahi hua. Thodi der baad try karein.");return;}
+ if(!selectedReportDay){alert("Pehle date select karein.");return;}
+ const text=buildWhatsAppReport();
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+});
 function reportText(){
- const rows=getDowntimeReport();
- const lines=["Date\tMachine\tType\tStart Time\tEnd Time\tDuration\tRemark"];
- rows.forEach(r=>lines.push([istParts(r.start).date,r.machine,r.type,formatReportTime(r.start),r.end?formatReportTime(r.end):"In Progress",durationText(r.duration),r.remark||""].join("\t")));
+ const rows=downtimeForSelectedDay(),lines=["Date\tMachine\tType\tStart Time\tEnd Time\tDuration\tRemark"],seen=new Set();
+ rows.forEach(r=>{const day=istParts(r.start).date;lines.push([seen.has(day)?"":formatReportDate(r.start),r.machine,r.type,formatReportTime(r.start),r.end?formatReportTime(r.end):"In Progress",durationText(r.duration),r.remark||""].join("\t"));seen.add(day);});
  return lines.join("\n");
 }
 $("copyHistoryBtn")?.addEventListener("click",async()=>{
- const historyLines=Object.values(historyData).sort((a,b)=>(a.timestamp||0)-(b.timestamp||0)).map(x=>`${x.date||""} ${x.time||""} | ${x.title||"STATUS UPDATE"} | ${x.detail||""}`);
- const content="AUTOMATIC STOP / RUN REPORT\n"+reportText()+"\n\nFULL STATUS HISTORY\n"+historyLines.join("\n");
+ const historyLines=historyForSelectedDay().map(x=>`${x.timestamp?formatReportTime(x.timestamp):(x.time||"")} | ${x.title||"STATUS UPDATE"} | ${x.detail||""}`);
+ const content=`DATE: ${selectedReportDay||""}\nAUTOMATIC STOP / RUN REPORT\n`+reportText()+"\n\nFULL STATUS HISTORY\n"+historyLines.join("\n");
  try{await navigator.clipboard.writeText(content);alert("History aur report copy ho gayi.");}
  catch(e){const ta=document.createElement("textarea");ta.value=content;document.body.append(ta);ta.select();document.execCommand("copy");ta.remove();alert("History aur report copy ho gayi.");}
 });
 $("excelReportBtn")?.addEventListener("click",()=>{
- const rows=getDowntimeReport(),data=[["Date","Machine","Type","Start Time","End Time","Duration","Remark"],...rows.map(r=>[istParts(r.start).date,r.machine,r.type,formatReportTime(r.start),r.end?formatReportTime(r.end):"In Progress",durationText(r.duration),r.remark||""])];
+ const rows=downtimeForSelectedDay(),data=[["Date","Machine","Type","Start Time","End Time","Duration","Remark"]],seen=new Set();
+ rows.forEach(r=>{const day=istParts(r.start).date;data.push([seen.has(day)?"":formatReportDate(r.start),r.machine,r.type,formatReportTime(r.start),r.end?formatReportTime(r.end):"In Progress",durationText(r.duration),r.remark||""]);seen.add(day);});
  const csv="\uFEFF"+data.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=`Plant1_Downtime_Report_${istParts().date}.csv`;a.click();URL.revokeObjectURL(url);
 });
 $("pdfReportBtn")?.addEventListener("click",()=>{
- const rows=getDowntimeReport();
- const table=rows.map(r=>`<tr><td>${esc(istParts(r.start).date)}</td><td>${esc(r.machine)}</td><td>${esc(r.type)}</td><td>${esc(formatReportTime(r.start))}</td><td>${esc(r.end?formatReportTime(r.end):"In Progress")}</td><td>${esc(durationText(r.duration))}</td><td>${esc(r.remark||"—")}</td></tr>`).join("");
+ const rows=downtimeForSelectedDay();
+ const table=rows.map(r=>`<tr><td>${esc(formatReportDate(r.start))}</td><td>${esc(r.machine)}</td><td>${esc(r.type)}</td><td>${esc(formatReportTime(r.start))}</td><td>${esc(r.end?formatReportTime(r.end):"In Progress")}</td><td>${esc(durationText(r.duration))}</td><td>${esc(r.remark||"—")}</td></tr>`).join("");
  const w=window.open("","_blank");if(!w){alert("PDF report ke liye browser pop-up allow karein.");return;}
  w.document.write(`<!doctype html><html><head><title>Plant-1 Downtime Report</title><style>body{font:12px Arial;padding:20px}h2{margin-bottom:4px}p{color:#555}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:7px;text-align:left}th{background:#eee}@media print{button{display:none}}</style></head><body><h2>VINAYAKA MICRONS INDIA PVT LTD</h2><h3>PLANT-1 AUTOMATIC DOWNTIME REPORT</h3><p>Generated: ${esc(formatReportTime(Date.now()))}</p><table><thead><tr><th>Date</th><th>Machine</th><th>Type</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Remark</th></tr></thead><tbody>${table||'<tr><td colspan="6">No downtime records</td></tr>'}</tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`);
  w.document.close();
@@ -342,7 +439,7 @@ function updateLiveClock(){
  $("liveClock").textContent=p.time+" IST";
  $("liveDate").textContent=dateLabel;
 }
-renderDowntimeReport();updateLiveClock();setInterval(updateLiveClock,1000);
+renderDowntimeReport();updateDashboardSummary();updatePendingAlert();updateLiveClock();setInterval(updateLiveClock,1000);
 
 </script>
 </body>
